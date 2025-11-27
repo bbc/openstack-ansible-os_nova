@@ -97,6 +97,18 @@
   tags:
     - nova-dirs
 
+- name: Copy custom files
+  copy:
+    src: "{{ item.src }}"
+    dest: "{{ item.dest }}"
+    mode: "{{ item.mode | default('0644') }}"
+    owner: "{{ item.owner | default(omit) }}"
+    group: "{{ item.group | default(omit) }}"
+  with_items:
+    - "{{ nova_custom_files | default([]) }}"
+  tags:
+    - nova-custom-files
+
 - name: Set default nova console for ppc64le
   ansible.builtin.set_fact:
     nova_console_type: "novnc"
